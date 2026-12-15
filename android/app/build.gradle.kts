@@ -32,10 +32,12 @@ android {
 
     defaultConfig {
         applicationId = "io.bandpilot.app"
-        minSdk = 34
+        // Android 11 (API 30) 兼容构建。RenderEffect / CellIdentityNr.bands 等
+        // 高版本 API 调用点已有 SDK_INT 判断或 runCatching 兜底。
+        minSdk = 30
         targetSdk = 35
-        versionCode = 4
-        versionName = "1.1.0"
+        versionCode = 5
+        versionName = "1.1.0-android11"
     }
 
     signingConfigs {
